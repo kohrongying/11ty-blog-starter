@@ -58,6 +58,22 @@ npm start
 
 Note: start command uses `&` that backgrounds the first command and immediately moves on to the second, so both run at the same time as separate processes. This is only applicable for macOS systems. However if one process crashes, the other can run in the background and hold port 8080.
 
+## Playwright
+
+- Baseline images (linux/darwin) under tests. Darwin images if you're running playwright tests locally on a mac. Linux images for CI (github actions)
+- `visual.yml` is the visual workflow that runs on Github actions when a pull request to main is open
+
+
+### Generating Linux images
+```
+PW=$(npx playwright --version | awk '{print $2}')
+
+docker run --rm --platform linux/amd64 -v "$PWD":/work -v /work/node_modules -w /work \
+  mcr.microsoft.com/playwright:v$PW-noble \
+  sh -c "npm ci && npx playwright test --update-snapshots"
+```
+
+
 ## Deployment
 [<img src="https://www.netlify.com/img/deploy/button.svg" />](
 https://app.netlify.com/start/deploy?repository=https://github.com/kohrongying/11ty-blog-starter)
