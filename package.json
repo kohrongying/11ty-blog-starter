@@ -12,7 +12,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "build": "npx @11ty/eleventy && npx @tailwindcss/cli -i ./tailwind.css -o _site/assets/styles/tailwind.css"
+    "build": "npx @11ty/eleventy && npx @tailwindcss/cli -i ./tailwind.css -o _site/assets/styles/tailwind.css",
+    "playwright": "npx playwright test",
+    "playwright:report": "npx playwright show-report"
   },
   "keywords": [],
   "author": "",
