@@ -56,6 +56,7 @@ Navigate to localhost:8080 after starting the server.
 npm start
 ```
 
+Note: start command uses `&` that backgrounds the first command and immediately moves on to the second, so both run at the same time as separate processes. This is only applicable for macOS systems. However if one process crashes, the other can run in the background and hold port 8080.
 
 ## Deployment
 [<img src="https://www.netlify.com/img/deploy/button.svg" />](
